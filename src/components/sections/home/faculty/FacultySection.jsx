@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -12,7 +11,7 @@ export default function FacultySection() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <section className="bg-[#FAFAF8] py-24 lg:py-32">
+    <section className="bg-secondary py-18 lg:py-32">
       <div className="mx-auto max-w-360 px-5 sm:px-8 lg:px-12">
 
         {/* Section heading */}
@@ -21,30 +20,31 @@ export default function FacultySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
+          animate='visible'
           className="grid gap-7 lg:grid-cols-[1.1fr_0.9fr_auto] lg:items-center"
         >
           <div>
             <div className="flex items-center gap-4">
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-navy">
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-primary-text">
                 Our Faculty
               </span>
-              <span className="h-px w-16 bg-brand-navy/40" />
+              <span className="h-px w-16 bg-primary/40" />
             </div>
 
-            <h2 className="mt-5 font-heading text-4xl font-semibold leading-tight text-brand-navy sm:text-5xl">
+            <h2 className="mt-5 font-heading text-4xl font-semibold leading-tight text-primary-text sm:text-5xl">
               Guidance from
               <span className="block italic">experienced educators.</span>
             </h2>
           </div>
 
-          <p className="max-w-lg border-l border-brand-navy/30 pl-6 text-base leading-7 text-brand-muted">
+          <p className="max-w-lg border-l border-border-dark/30 pl-6 text-base leading-7 text-muted-foreground">
             A dedicated academic team focused on subject understanding,
             structured preparation and student learning.
           </p>
 
           <Link
             href="/faculty"
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-brand-navy transition-colors hover:text-muted-foreground"
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-primary-text transition-colors hover:text-muted-foreground"
           >
             Meet All Faculty
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />

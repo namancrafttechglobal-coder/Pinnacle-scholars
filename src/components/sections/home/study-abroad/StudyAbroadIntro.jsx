@@ -20,18 +20,18 @@ export default function StudyAbroadIntro() {
                 transition={{ duration: 0.7 }}
             >
                 <div className="flex items-center gap-4">
-                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-navy">
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-text">
                         Study Abroad Programme
                     </span>
-                    <span className="h-px w-16 bg-brand-navy/40" />
+                    <span className="h-px w-16 bg-primary/40" />
                 </div>
 
-                <h2 className="mt-5 max-w-2xl font-heading text-4xl font-semibold leading-[1.12] text-brand-navy sm:text-5xl lg:text-6xl">
+                <h2 className="mt-5 max-w-2xl font-heading text-4xl font-semibold leading-[1.12] text-primary-text sm:text-5xl lg:text-6xl">
                     Your global education journey, with the
                     <span className="block italic">right guidance.</span>
                 </h2>
 
-                <p className="mt-6 max-w-xl text-base leading-7 text-brand-muted">
+                <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground">
                     Comprehensive support for international admissions,
                     from test preparation to university selection,
                     applications and visa guidance.
@@ -43,7 +43,7 @@ export default function StudyAbroadIntro() {
 
                 <Link
                     href="/study-abroad"
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand-navy transition-colors hover:text-accent"
+                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary-text transition-colors hover:text-primary-text/80"
                 >
                     Explore Study Abroad
                     <ArrowUpRight size={18} />
@@ -56,24 +56,24 @@ export default function StudyAbroadIntro() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.8 }}
-                className="relative min-h-105 overflow-hidden rounded-[28px] bg-[#E9EDF2] sm:min-h-135"
+                className="relative min-h-105 overflow-hidden rounded-[28px] bg-secondary sm:min-h-135"
             >
                 <Image
                     src="/images/abroad.png"
                     alt="Student exploring international education opportunities"
                     fill
-                    priority={false}
+                    preload={false}
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                 />
 
-                <div className="absolute inset-0 bg-linear-to-t from-brand-navy/30 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-primary/30 via-transparent to-transparent" />
 
-                <div className="absolute bottom-6 left-6 max-w-65 rounded-xl border border-white/30 bg-white/90 p-4 shadow-xl backdrop-blur-md">
-                    <p className="font-heading text-xl font-semibold italic text-brand-navy">
+                <div className="absolute bottom-6 left-6 max-w-65 rounded-xl border border-secondary/30 bg-secondary/90 p-4 shadow-xl backdrop-blur-md">
+                    <p className="font-heading text-xl font-semibold italic text-primary-text">
                         Think beyond borders.
                     </p>
-                    <p className="mt-1 text-xs leading-5 text-brand-muted">
+                    <p className="mt-1 text-xs leading-5 text-muted-foreground">
                         Explore new academic possibilities around the world.
                     </p>
                 </div>

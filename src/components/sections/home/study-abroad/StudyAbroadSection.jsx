@@ -9,7 +9,7 @@ export default function StudyAbroadSection() {
     const reducedMotion = useReducedMotion();
 
     return (
-        <section className="overflow-hidden bg-[#FAFAF8] py-24 lg:py-32">
+        <section className="overflow-hidden bg-background py-18 lg:py-25">
             <div className="mx-auto max-w-360 px-5 sm:px-8 lg:px-12">
                 <StudyAbroadIntro />
 

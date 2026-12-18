@@ -31,19 +31,19 @@ export default function ResultsHeader() {
       >
         <div>
           <div className="flex items-center gap-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-navy">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-primary-text">
               Results & Achievements Preview
             </span>
-            <span className="h-px w-16 bg-brand-navy/40" />
+            <span className="h-px w-16 bg-primary/40" />
           </div>
 
-          <h2 className="mt-5 font-heading text-4xl font-semibold leading-[1.12] text-brand-navy sm:text-5xl lg:text-6xl">
+          <h2 className="mt-5 font-heading text-4xl font-semibold leading-[1.12] text-primary-text sm:text-5xl lg:text-6xl">
             A track record of
             <span className="block italic">student success.</span>
           </h2>
         </div>
 
-        <p className="max-w-lg border-l border-brand-navy/30 pl-6 text-base leading-7 text-brand-muted">
+        <p className="max-w-lg border-l border-border-dark/30 pl-6 text-base leading-7 text-muted-foreground ">
           Every academic achievement represents dedication, consistent
           effort and a commitment to learning. Explore the milestones
           achieved by our students.
@@ -80,17 +80,16 @@ export default function ResultsHeader() {
                   transition: { duration: 0.6 },
                 },
               }}
-              className={`flex items-center gap-4 ${
-                index !== 3
-                  ? "lg:border-r lg:border-brand-navy/20 lg:pr-5"
-                  : ""
-              }`}
+              className={`flex items-center gap-4 ${index !== 3
+                ? "lg:border-r lg:border-border-dark/20 lg:pr-5"
+                : ""
+                }`}
             >
-              <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-[#E9EDF2] text-brand-navy">
+              <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-silver/20 text-primary-text">
                 <Icon size={29} strokeWidth={1.6} />
               </div>
 
-              <p className="max-w-45 text-sm font-semibold leading-6 text-brand-navy">
+              <p className="max-w-45 text-sm font-semibold leading-6 text-primary-text">
                 {item}
               </p>
             </motion.div>

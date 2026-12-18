@@ -51,20 +51,20 @@ export default function FacultyHighlights() {
             }}
             className={`flex items-center gap-4 ${
               index !== 3
-                ? "lg:border-r lg:border-brand-navy/20 lg:pr-5"
+                ? "lg:border-r lg:border-border-dark/20 lg:pr-5"
                 : ""
             }`}
           >
-            <div className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-[#E9EDF2] text-brand-navy transition-colors duration-300 hover:bg-brand-navy hover:text-white">
+            <div className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-silver/20 text-primary-text transition-colors duration-300 hover:bg-primary hover:text-white-text">
               <Icon size={31} strokeWidth={1.5} />
             </div>
 
             <div>
-              <h3 className="max-w-42.5 text-base font-semibold leading-6 text-brand-navy">
+              <h3 className="max-w-42.5 text-base font-semibold leading-6 text-primary-text">
                 {item.title}
               </h3>
 
-              <p className="mt-1 text-xs leading-5 text-brand-muted">
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
                 {item.description}
               </p>
             </div>

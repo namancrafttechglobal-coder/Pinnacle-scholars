@@ -65,30 +65,30 @@ export default function CoursesSection() {
     const timings = primaryCourse.timings || [];
 
     return (
-        <section className="bg-[#F7F8FA] py-24 lg:py-32">
+        <section className="bg-background py-18 lg:py-32">
             <div className="mx-auto max-w-360 px-5 sm:px-8 lg:px-12">
 
                 {/* Section heading */}
                 <div className="grid gap-7 lg:grid-cols-[1.1fr_0.8fr_auto] lg:items-end">
                     <div>
-                        <span className="text-xs font-semibold uppercase tracking-[0.23em] text-brand-navy">
+                        <span className="text-xs font-semibold uppercase tracking-[0.23em] text-primary-text">
                             Our Programmes
                         </span>
 
-                        <h2 className="mt-5 max-w-2xl font-heading text-4xl font-semibold leading-[1.1] text-brand-navy sm:text-5xl lg:text-[3.7rem]">
+                        <h2 className="mt-5 max-w-2xl font-heading text-4xl font-semibold leading-[1.1] text-primary-text sm:text-5xl lg:text-[3.7rem]">
                             Courses for every
                             <span className="block italic">academic ambition.</span>
                         </h2>
                     </div>
 
-                    <p className="max-w-lg border-l border-brand-navy/30 pl-6 text-base leading-7 text-brand-muted">
+                    <p className="max-w-lg border-l border-border-dark/30 pl-6 text-base leading-7 text-muted-foreground">
                         Focused, structured programmes designed to support competitive
                         examination preparation and global academic pathways.
                     </p>
 
                     <Link
                         href="/courses"
-                        className="group inline-flex items-center gap-2 text-sm font-semibold text-brand-navy"
+                        className="group inline-flex items-center gap-2 text-sm font-semibold text-primary-text"
                     >
                         View All Programmes
                         <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -96,7 +96,7 @@ export default function CoursesSection() {
                 </div>
 
                 {/* Programme tabs */}
-                <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                <div className="mt-8 sm:mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                     {programmes.map((programme) => {
                         const Icon = programme.icon;
                         const active = activeTab === programme.id;
@@ -107,15 +107,15 @@ export default function CoursesSection() {
                                 onClick={() => setActiveTab(programme.id)}
                                 aria-pressed={active}
                                 className={`relative flex min-h-25 items-center gap-4 rounded-2xl border px-5 py-5 text-left transition-all duration-300 ${active
-                                    ? "border-brand-navy bg-brand-navy text-white shadow-lg"
-                                    : "border-brand-navy/10 bg-white text-brand-navy hover:border-brand-navy/40"
+                                    ? "border-border-dark bg-primary text-white-text shadow-lg"
+                                    : "border-border-dark/10 bg-white text-primary-text hover:border-border-dark/40"
                                     }`}
                             >
                                 <Icon size={35} strokeWidth={1.5} />
 
                                 <span>
                                     <span className="block font-semibold">{programme.label}</span>
-                                    <span className={`mt-1 block text-sm ${active ? "text-white/70" : "text-brand-muted"
+                                    <span className={`mt-1 block text-sm ${active ? "text-white-text/70" : "text-muted-foreground"
                                         }`}>
                                         {programme.subtitle}
                                     </span>
@@ -124,7 +124,7 @@ export default function CoursesSection() {
                                 {active && (
                                     <motion.span
                                         layoutId="programme-indicator"
-                                        className="absolute -bottom-2 left-1/2 hidden size-4 -translate-x-1/2 rotate-45 bg-brand-navy lg:block"
+                                        className="absolute -bottom-2 left-1/2 hidden size-4 -translate-x-1/2 rotate-45 bg-primary lg:block"
                                     />
                                 )}
                             </button>
@@ -133,7 +133,7 @@ export default function CoursesSection() {
                 </div>
 
                 {/* Featured programme */}
-                <div className="mt-8 overflow-hidden rounded-[24px] border border-brand-navy/10 bg-white p-4 sm:p-6 lg:p-8">
+                <div className="mt-8 overflow-hidden rounded-[24px] border border-border-dark/10 bg-white p-4 sm:p-6 lg:p-8">
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={activeTab}
@@ -144,7 +144,7 @@ export default function CoursesSection() {
                             className="grid gap-8 lg:grid-cols-[0.8fr_1.3fr_0.9fr] lg:items-center"
                         >
                             {/* Programme image */}
-                            <div className="relative min-h-67.5 overflow-hidden rounded-2xl bg-[#E9EDF2] lg:min-h-97.5">
+                            <div className="relative min-h-67.5 overflow-hidden rounded-2xl bg-muted lg:min-h-97.5">
                                 <Image
                                     src="/images/courses.png"
                                     alt="Student focused on academic preparation"
@@ -157,17 +157,17 @@ export default function CoursesSection() {
                             {/* Programme information */}
                             <div className="min-w-0">
                                 <div className="flex items-center gap-3">
-                                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-navy">
+                                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-text">
                                         {primaryCourse.category} Programme
                                     </span>
-                                    <span className="h-px w-16 bg-brand-navy/30" />
+                                    <span className="h-px w-16 bg-primary/30" />
                                 </div>
 
-                                <h3 className="mt-5 font-heading text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl">
+                                <h3 className="mt-5 font-heading text-3xl font-semibold leading-tight text-primary-text sm:text-4xl">
                                     {title}
                                 </h3>
 
-                                <p className="mt-5 text-sm leading-7 text-brand-muted sm:text-base">
+                                <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">
                                     {description}
                                 </p>
 
@@ -177,10 +177,10 @@ export default function CoursesSection() {
 
                                         return (
                                             <div key={highlight} className="flex items-center gap-3">
-                                                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF1F5] text-brand-navy">
+                                                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-muted text-primary-text">
                                                     <Icon size={21} strokeWidth={1.6} />
                                                 </span>
-                                                <span className="text-sm font-medium text-brand-slate">
+                                                <span className="text-sm font-medium text-primary-text/80">
                                                     {highlight}
                                                 </span>
                                             </div>
@@ -190,10 +190,10 @@ export default function CoursesSection() {
                             </div>
 
                             {/* Batch information */}
-                            <div className="rounded-2xl bg-[#EEF1F5] p-5 sm:p-6">
+                            <div className="rounded-2xl bg-muted p-5 sm:p-6">
                                 <div className="flex items-center gap-3">
-                                    <CalendarDays size={27} className="text-brand-navy" />
-                                    <h4 className="font-heading text-xl font-semibold text-brand-navy">
+                                    <CalendarDays size={27} className="text-primary-text" />
+                                    <h4 className="font-heading text-xl font-semibold text-primary-text">
                                         {timings.length ? "Batch Timings" : "Programme Details"}
                                     </h4>
                                 </div>
@@ -206,17 +206,17 @@ export default function CoursesSection() {
                                                 className="flex items-center gap-3 rounded-xl bg-white p-4"
                                             >
                                                 {index === 0 ? (
-                                                    <Sun size={21} className="shrink-0 text-brand-navy" />
+                                                    <Sun size={21} className="shrink-0 text-primary-text" />
                                                 ) : (
-                                                    <Moon size={21} className="shrink-0 text-brand-navy" />
+                                                    <Moon size={21} className="shrink-0 text-primary-text" />
                                                 )}
 
                                                 <div className="min-w-0">
-                                                    <p className="text-sm font-semibold text-brand-navy">
+                                                    <p className="text-sm font-semibold text-primary-text">
                                                         Batch {String(index + 1).padStart(2, "0")}
                                                     </p>
 
-                                                    <p className="mt-1 text-sm text-brand-muted">
+                                                    <p className="mt-1 text-sm text-muted-foreground">
                                                         {timing.time}
                                                     </p>
                                                 </div>
@@ -224,7 +224,7 @@ export default function CoursesSection() {
                                         ))}
                                     </div>
                                 ) : (
-                                    <p className="mt-6 rounded-xl bg-white p-4 text-sm leading-6 text-brand-muted">
+                                    <p className="mt-6 rounded-xl bg-white p-4 text-sm leading-6 text-muted-foreground">
                                         Programme schedules and guidance details are available
                                         upon enquiry.
                                     </p>
@@ -232,7 +232,7 @@ export default function CoursesSection() {
 
                                 <Link
                                     href={primaryCourse.href}
-                                    className="mt-7 flex min-h-14 items-center justify-center gap-3 rounded-xl bg-brand-navy px-5 text-center text-sm font-semibold text-white transition-colors hover:bg-brand-slate"
+                                    className="mt-7 flex min-h-14 items-center justify-center gap-3 rounded-xl bg-primary px-5 text-center text-sm font-semibold text-white-text transition-colors hover:bg-primary/80"
                                 >
                                     Explore Programme
                                     <ArrowUpRight size={19} />

@@ -7,7 +7,7 @@ export default function HeroImage() {
         src="/images/hero-students.png"
         alt="Student studying in a modern library"
         fill
-        priority
+        preload
         sizes="100vw"
         className="object-cover object-center"
       />

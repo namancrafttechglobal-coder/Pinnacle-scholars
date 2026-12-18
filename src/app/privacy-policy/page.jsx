@@ -1,6 +1,6 @@
-// import PrivacyPolicyHero from "@/components/sections/privacy/PrivacyPolicyHero";
-// import PrivacyPolicySection from "@/components/sections/privacy/PrivacyPolicySection";
-// import PrivacyContactSection from "@/components/sections/privacy/PrivacyContactSection";
+import PrivacyPolicyHero from "@/components/sections/privacy/PrivacyPolicyHero";
+import PrivacyPolicySection from "@/components/sections/privacy/PrivacyPolicySection";
+import PrivacyContactSection from "@/components/sections/privacy/PrivacyContactSection";
 
 
 export default function PrivacyPolicyPage() {
@@ -13,8 +13,7 @@ export default function PrivacyPolicyPage() {
                 phone="YOUR_CONTACT_NUMBER"
                 address="YOUR_VERIFIED_ADDRESS"
             /> */}
-
-            <div>privacy policy</div>
+            Privacy Policy
         </>
     );
 }

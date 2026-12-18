@@ -32,8 +32,8 @@ const highlights = [
 
 export default function ProgrammeHighlight() {
     return (
-        <section className="border-y border-brand-navy/10 bg-white">
-            <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-6 px-5 py-10 sm:px-8 lg:grid-cols-4 lg:px-12 lg:py-12">
+        <section className="border-y border-border-dark/10 bg-background rounded-sm">
+            <div className="mx-auto grid max-w-360 grid-cols-2 gap-6 px-5 py-8 sm:py-10 sm:px-8 lg:grid-cols-4 lg:px-12 lg:py-12">
                 {highlights.map((item, index) => {
                     const Icon = item.icon;
 
@@ -42,16 +42,16 @@ export default function ProgrammeHighlight() {
                             key={item.title}
                             className="flex items-center gap-4"
                         >
-                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-gold/10">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
                                 <Icon className="h-6 w-6 text-primary" />
                             </div>
 
                             <div>
-                                <h3 className="text-sm font-semibold text-brand-navy sm:text-base">
+                                <h3 className="text-sm font-semibold text-primary-text sm:text-base">
                                     {item.title}
                                 </h3>
 
-                                <p className="mt-1 text-xs text-brand-muted sm:text-sm">
+                                <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
                                     {item.description}
                                 </p>
                             </div>

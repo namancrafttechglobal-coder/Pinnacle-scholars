@@ -9,21 +9,22 @@ export default function StudyAbroadCTA() {
 
     return (
         <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.65 }}
-            className="grid gap-6 border-t border-brand-navy/10 py-8 lg:grid-cols-[auto_1fr_1fr_auto] lg:items-center lg:gap-7"
+            // initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+            // whileInView={{ opacity: 1, y: 0 }}
+            // viewport={{ once: true, amount: 0.3 }}
+            // transition={{ duration: 0.65 }}
+            animate='visible'
+            className="grid gap-6 border-t border-border-dark/10 py-8 lg:grid-cols-[auto_1fr_1fr_auto] lg:items-center lg:gap-7"
         >
-            <div className="flex size-16 items-center justify-center rounded-xl bg-[#E9EDF2] text-brand-navy">
+            <div className="flex size-16 items-center justify-center rounded-xl bg-silver/25 text-primary-text">
                 <Globe2 size={36} strokeWidth={1.4} />
             </div>
 
-            <h3 className="font-heading text-2xl font-semibold italic leading-tight text-brand-navy sm:text-3xl">
+            <h3 className="font-heading text-2xl font-semibold italic leading-tight text-primary-text sm:text-3xl">
                 Plan your study abroad journey.
             </h3>
 
-            <p className="text-sm leading-7 text-brand-muted">
+            <p className="text-sm leading-7 text-muted-foreground">
                 Get guidance to explore suitable courses, universities and
                 international education pathways.
             </p>
