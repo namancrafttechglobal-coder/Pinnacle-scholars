@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FileText } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -10,10 +10,51 @@ export default function PrivacyPolicySidebar({ sections = [] }) {
         sections[0]?.id || ""
     );
 
+    // Automatically detect the section currently being viewed
+    useEffect(() => {
+        if (!sections.length) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const visibleSections = entries
+                    .filter((entry) => entry.isIntersecting)
+                    .sort(
+                        (a, b) =>
+                            a.boundingClientRect.top -
+                            b.boundingClientRect.top
+                    );
+
+                if (visibleSections.length > 0) {
+                    setActiveSection(visibleSections[0].target.id);
+                }
+            },
+            {
+                root: null,
+                rootMargin: "-20% 0px -65% 0px",
+                threshold: 0,
+            }
+        );
+
+        sections.forEach((section) => {
+            const element = document.getElementById(section.id);
+
+            if (element) {
+                observer.observe(element);
+            }
+        });
+
+        return () => observer.disconnect();
+    }, [sections]);
+
+    // Smooth navigation on click
     const handleNavigation = (sectionId) => {
+        const element = document.getElementById(sectionId);
+
+        if (!element) return;
+
         setActiveSection(sectionId);
 
-        document.getElementById(sectionId)?.scrollIntoView({
+        element.scrollIntoView({
             behavior: "smooth",
             block: "start",
         });
@@ -35,20 +76,28 @@ export default function PrivacyPolicySidebar({ sections = [] }) {
             </div>
 
             {/* Navigation */}
-            <nav className="relative" aria-label="Privacy policy sections">
+            <nav
+                className="relative"
+                aria-label="Privacy policy sections"
+            >
                 {/* Vertical Navigation Line */}
                 <div className="absolute bottom-4 left-[7px] top-4 w-px bg-[#CBD5E1]" />
 
                 <div className="space-y-1">
                     {sections.map((section) => {
-                        const isActive = activeSection === section.id;
+                        const isActive =
+                            activeSection === section.id;
 
                         return (
                             <button
                                 key={section.id}
                                 type="button"
-                                onClick={() => handleNavigation(section.id)}
-                                aria-current={isActive ? "location" : undefined}
+                                onClick={() =>
+                                    handleNavigation(section.id)
+                                }
+                                aria-current={
+                                    isActive ? "location" : undefined
+                                }
                                 className={`relative flex min-h-12 w-full items-center gap-4 rounded-lg px-3 py-3 text-left text-sm font-medium transition-all duration-200 sm:text-base ${
                                     isActive
                                         ? "bg-[#E3EDFC] text-brand-navy"
