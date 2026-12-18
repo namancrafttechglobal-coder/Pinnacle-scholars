@@ -1,0 +1,262 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================
+   PINNACLE SCHOLARS — DESIGN SYSTEM
+   ========================================= */
+
+@theme inline {
+  /* Typography */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-playfair);
+  --font-mono: var(--font-geist-mono);
+
+  /* Brand Colors */
+  --color-brand-navy: #102746;
+  --color-brand-gold: #C5A46D;
+  --color-brand-ivory: #F8F7F3;
+  --color-brand-slate: #26364F;
+  --color-brand-muted: #64748B;
+
+  /* shadcn Theme Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-silver: var(--silver);
+
+  --color-primary-text: var(--primary-text);
+  --color-secondary-text: var(--secondary-text);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* =========================================
+   LIGHT THEME — PRIMARY BRAND THEME
+   ========================================= */
+
+:root {
+  color-scheme: light;
+
+  --background: #F4F6F8;
+  --foreground: #102746;
+  --silver:#AEB8C2;
+
+  --primary-text: #102746;
+  --secondary-text: #AEB8C2;
+
+  --card: #FFFFFF;
+  --card-foreground: #102746;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #102746;
+
+  --primary: #102746;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #EDE9E1;
+  --secondary-foreground: #102746;
+
+  --muted: #F0EEE8;
+  --muted-foreground: #26364F;
+
+  --accent: #102746;
+  --accent-foreground: #102746;
+
+  --destructive: #DC2626;
+
+  --border: #E5E1D8;
+  --input: #E5E1D8;
+  --ring: #C5A46D;
+
+  /* Chart Colors */
+  --chart-1: #102746;
+  --chart-2: #C5A46D;
+  --chart-3: #64748B;
+  --chart-4: #26364F;
+  --chart-5: #D6C5A5;
+
+  /* Sidebar */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #102746;
+  --sidebar-primary: #102746;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F0EEE8;
+  --sidebar-accent-foreground: #102746;
+  --sidebar-border: #E5E1D8;
+  --sidebar-ring: #C5A46D;
+
+  --radius: 0.625rem;
+}
+
+/* =========================================
+   DARK THEME
+   ========================================= */
+
+.dark {
+  color-scheme: dark;
+
+  --background: #102746;
+  --foreground: #F8F7F3;
+  --silver:#AEB8C2;
+
+  --primary-text: #102746;
+  --secondary-text: #AEB8C2;
+
+  --card: #182740;
+  --card-foreground: #F8F7F3;
+
+  --popover: #182740;
+  --popover-foreground: #F8F7F3;
+
+  --primary: #C5A46D;
+  --primary-foreground: #101D35;
+
+  --secondary: #26364F;
+  --secondary-foreground: #F8F7F3;
+
+  --muted: #26364F;
+  --muted-foreground: #B0BAC9;
+
+  --accent: #C5A46D;
+  --accent-foreground: #101D35;
+
+  --destructive: #F87171;
+
+  --border: #34445B;
+  --input: #34445B;
+  --ring: #C5A46D;
+
+  --chart-1: #C5A46D;
+  --chart-2: #8EA2C1;
+  --chart-3: #F8F7F3;
+  --chart-4: #64748B;
+  --chart-5: #D6C5A5;
+
+  --sidebar: #182740;
+  --sidebar-foreground: #F8F7F3;
+  --sidebar-primary: #C5A46D;
+  --sidebar-primary-foreground: #101D35;
+  --sidebar-accent: #26364F;
+  --sidebar-accent-foreground: #F8F7F3;
+  --sidebar-border: #34445B;
+  --sidebar-ring: #C5A46D;
+}
+
+/* =========================================
+   GLOBAL BASE STYLES
+   ========================================= */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth font-sans;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground;
+    font-family: var(--font-inter), sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-playfair), serif;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  img {
+    @apply select-none;
+  }
+
+  ::selection {
+    background-color: #C5A46D;
+    color: #101D35;
+  }
+}
+
+/* =========================================
+   REUSABLE UTILITIES
+   ========================================= */
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-playfair), serif;
+  }
+
+  .font-body {
+    font-family: var(--font-inter), sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .container-padding {
+    @apply px-5 sm:px-8 lg:px-12 xl:px-16;
+  }
+}
