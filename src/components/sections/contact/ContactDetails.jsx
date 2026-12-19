@@ -79,7 +79,7 @@ export default function ContactDetails() {
     if (!cards.length) return null;
 
     return (
-        <section className="overflow-hidden bg-background px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <section className="overflow-hidden bg-background px-5 py-15 sm:px-8 lg:px-12 lg:py-25">
             <div className="mx-auto max-w-[1600px]">
 
                 {/* Section heading */}
@@ -100,10 +100,10 @@ export default function ContactDetails() {
 
                     <h2 className="mt-5 font-heading text-4xl font-semibold text-primary-text sm:text-5xl lg:text-6xl">
                         We're Here to{" "}
-                        <span className="italic text-[#245D89]">Help</span>
+                        <span className="italic text-secondary-text">Help</span>
                     </h2>
 
-                    <p className="mt-6 text-base leading-8 text-primary-text sm:text-lg">
+                    <p className="mt-5 sm:mt-6 text-base leading-7 sm:leading-8 text-muted-foreground sm:text-lg">
                         Reach out to us for course details, academic guidance,
                         or study abroad support. Our team will get back to you
                         as soon as possible.
@@ -111,7 +111,7 @@ export default function ContactDetails() {
                 </motion.div>
 
                 {/* Contact cards */}
-                <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                <div className="mt-10 sm:mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
                     {cards.map((item, index) => {
                         const Icon = item.icon;
 
@@ -128,11 +128,11 @@ export default function ContactDetails() {
                                     duration: 0.55,
                                     delay: index * 0.1,
                                 }}
-                                className="min-h-51.25 rounded-[24px] border border-[#DCE7F3] bg-white p-6 shadow-[0_8px_30px_rgba(30,70,120,0.04)] sm:p-7"
+                                className="min-h-48 sm:min-h-51.25 rounded-[24px] border border-border bg-secondary p-6 shadow-[0_8px_30px_rgba(30,70,120,0.04)] sm:p-7"
                             >
                                 <div className="flex items-start gap-3">
-                                    <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-[#EAF3FD] text-primary-text">
-                                        <Icon className="h-7 w-7" strokeWidth={1.6} />
+                                    <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-light-text/25 text-primary-text">
+                                        <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.6} />
                                     </div>
 
                                     <div className="flex flex-col gap-1">
@@ -140,7 +140,7 @@ export default function ContactDetails() {
                                             <h3 className="font-heading text-lg font-semibold text-primary-text">
                                                 {item.label}
                                             </h3>
-                                            <div className="mt-3 h-1 w-14 rounded-full bg-[#B7D8F4]" />
+                                            <div className="mt-3 h-1 w-14 rounded-full bg-light-text" />
                                         </div>
 
                                         <div className="mt-5 pl-1 text-sm leading-7 text-primary-text">
@@ -158,7 +158,7 @@ export default function ContactDetails() {
                                                     href={item.href}
                                                     target={item.label === "Visit Our Institute" ? "_blank" : undefined}
                                                     rel={item.label === "Visit Our Institute" ? "noopener noreferrer" : undefined}
-                                                    className="transition-colors hover:text-[#245D89]"
+                                                    className="transition-colors hover:text-secondary-text"
                                                 >
                                                     {item.value}
                                                 </a>
@@ -179,30 +179,30 @@ export default function ContactDetails() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
-                    className="relative mt-12 grid gap-7 overflow-hidden rounded-[26px] bg-primary-text px-7 py-9 text-white sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:px-8"
+                    className="relative mt-10 sm:mt-12 grid gap-7 overflow-hidden rounded-[26px] bg-primary-text px-7 py-9 text-white-text sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:px-8"
                 >
                     {benefits.map(({ icon: Icon, title, description }, index) => (
                         <div
                             key={title}
                             className={`flex items-center gap-4 lg:px-5 ${index > 0
-                                    ? "lg:border-l lg:border-white/30"
+                                    ? "lg:border-l lg:border-border/30"
                                     : ""
                                 }`}
                         >
-                            <Icon className="h-8 w-8 shrink-0 text-white" strokeWidth={1.5} />
+                            <Icon className="h-8 w-8 sm:h-8 sm:w-8 shrink-0 text-white-text" strokeWidth={1.5} />
 
                             <div>
                                 <h3 className="text-base font-semibold leading-6">
                                     {title}
                                 </h3>
-                                <p className="mt-1 text-sm leading-5 text-white/70">
+                                <p className="mt-1 text-sm leading-5 text-white-text/70">
                                     {description}
                                 </p>
                             </div>
                         </div>
                     ))}
 
-                    <div className="pointer-events-none absolute -bottom-12 right-0 h-24 w-full rounded-[50%] bg-white/[0.035]" />
+                    <div className="pointer-events-none absolute -bottom-12 right-0 h-24 w-full rounded-[50%] bg-white-text/[0.035]" />
                 </motion.div>
             </div>
         </section>

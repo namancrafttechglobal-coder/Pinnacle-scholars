@@ -4,6 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ArrowUpRight, Menu } from "lucide-react";
+import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import Logo from "@/components/layout/Logo";
 import {
     Sheet,
@@ -39,9 +44,9 @@ const courseLinks = [
     { label: "View All Programmes", href: "/courses" },
 ];
 
-const navLinkClass = "relative text-sm font-medium text-brand-slate transition-colors duration-300 hover:text-primary after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full";
+const navLinkClass = "relative text-sm font-medium text-primary-text transition-colors duration-300 hover:text-dark-text after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full";
 
-const mobileLinkClass = "rounded-xl px-4 py-3 text-sm font-medium text-brand-slate transition-colors hover:bg-brand-navy/5 hover:text-primary";
+const mobileLinkClass = "rounded-xl px-4 py-3 text-sm font-medium text-primary-text transition-colors hover:bg-primary/5 hover:text-dark-text";
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -82,9 +87,9 @@ export default function Navbar() {
             <div className="mx-auto max-w-360 px-4 sm:px-8 lg:px-12">
                 <nav
                     aria-label="Main navigation"
-                    className={`flex min-h-17 items-center bg-white/75 justify-between rounded-full px-5 sm:px-7 transition-all duration-500 ${scrolled
-                        ? "border border-brand-navy/10 shadow-lg shadow-brand-navy/5 backdrop-blur-xl"
-                        : "border border-brand-navy/5  backdrop-blur-sm"
+                    className={`flex min-h-12 sm:min-h-17 items-center bg-white-text/75 justify-between rounded-full px-5 sm:px-7 transition-all duration-500 ${scrolled
+                        ? "border border-border-dark/10 shadow-lg shadow-brand-navy/5 backdrop-blur-xl"
+                        : "border border-border-dark/5  backdrop-blur-sm"
                         }`}
                 >
                     {/* Logo */}
@@ -107,12 +112,7 @@ export default function Navbar() {
                         {/* Courses Dropdown */}
                         <DropdownMenu>
                             <DropdownMenuTrigger
-                                className={`relative inline-flex items-center gap-1 text-sm font-medium transition-colors duration-300
-    after:absolute after:-bottom-1 after:left-0 after:h-px after:bg-primary after:transition-all after:duration-300
-    ${pathname.startsWith("/courses") || pathname === "/study-abroad"
-                                        ? "text-primary after:w-full"
-                                        : "text-brand-slate after:w-0 hover:after:w-full"
-                                    }`}
+                                className={`relative inline-flex items-center gap-1 text-sm font-medium transition-colors duration-300`}
                             >
                                 Courses
                                 <ChevronDown className="h-4 w-4" />
@@ -120,7 +120,7 @@ export default function Navbar() {
 
                             <DropdownMenuContent
                                 align="center"
-                                className="w-64 rounded-2xl border-brand-navy/10 bg-white p-2 shadow-xl"
+                                className="w-64 rounded-2xl border-border-dark/10 bg-background p-2 shadow-xl"
                             >
                                 {courseLinks.map((course) => (
                                     <DropdownMenuItem
@@ -148,27 +148,27 @@ export default function Navbar() {
                     {/* Desktop CTA */}
                     <Link
                         href="/contact"
-                        className="hidden h-11 items-center rounded-full bg-brand-navy px-5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-slate xl:inline-flex"
+                        className="group hidden h-11 items-center rounded-full bg-primary px-5 text-sm font-medium text-white-text transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/80 xl:inline-flex"
                     >
                         Talk to Our Team
-                        <ArrowUpRight className="ml-2 h-4 w-4" />
+                        <ArrowUpRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
 
                     {/* Mobile Navigation */}
-                    <div className="xl:hidden">
+                    <div className="sm:hidden">
                         <Sheet>
                             <SheetTrigger
                                 aria-label="Open navigation menu"
-                                className="inline-flex size-10 items-center justify-center rounded-full border border-brand-navy/10 text-brand-navy transition-colors hover:bg-brand-navy hover:text-white"
+                                className="inline-flex size-10 items-center justify-center rounded-full border border-border-dark/10 text-primary-text transition-colors hover:bg-primary hover:text-white-text"
                             >
                                 <Menu className="h-5 w-5" />
                             </SheetTrigger>
 
                             <SheetContent
                                 side="right"
-                                className="flex w-[85%] flex-col border-l-brand-navy/10 bg-brand-ivory sm:max-w-sm"
+                                className="flex w-[85%] flex-col border-l-border-dark/10 bg-background sm:max-w-sm"
                             >
-                                <SheetHeader className="border-b border-brand-navy/10 pb-6 text-left">
+                                <SheetHeader className="border-b border-border-dark/10 pb-6 text-left">
                                     <SheetTitle>
                                         <Logo />
                                     </SheetTitle>
@@ -188,21 +188,28 @@ export default function Navbar() {
                                         </SheetClose>
                                     ))}
 
-                                    <div className="px-4 pb-2 pt-5 text-xs font-semibold uppercase tracking-widest text-brand-gold">
-                                        Our Programmes
-                                    </div>
 
-                                    {courseLinks.map((course) => (
-                                        <SheetClose
-                                            key={course.href}
-                                            render={<Link href={course.href} />}
-                                            className={mobileLinkClass}
-                                        >
-                                            {course.label}
-                                        </SheetClose>
-                                    ))}
+                                    <Collapsible className="w-full">
+                                        <CollapsibleTrigger className="group flex w-full items-center justify-between rounded-xl px-4 py-3 text-xs font-semibold uppercase tracking-widest text-primary-text transition-colors hover:bg-primary/5">
+                                            Our Programmes
 
-                                    <div className="my-3 border-t border-brand-navy/10" />
+                                            <ChevronDown className="h-4 w-4 transition-transform duration-300 group-data-[state=open]:rotate-180" />
+                                        </CollapsibleTrigger>
+
+                                        <CollapsibleContent className="flex flex-col gap-1 overflow-hidden data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0">
+                                            {courseLinks.map((course) => (
+                                                <SheetClose
+                                                    key={course.href}
+                                                    render={<Link href={course.href} />}
+                                                    className={`${mobileLinkClass} ml-3`}
+                                                >
+                                                    {course.label}
+                                                </SheetClose>
+                                            ))}
+                                        </CollapsibleContent>
+                                    </Collapsible>
+
+                                    {/* <div className="my-3 border-t border-border-dark/10" /> */}
 
                                     {navigationLinks.slice(2).map((item) => (
                                         <SheetClose
@@ -215,13 +222,13 @@ export default function Navbar() {
                                     ))}
                                 </nav>
 
-                                <div className="border-t border-brand-navy/10 pt-5">
+                                <div className="border-t border-border-dark/10 p-3">
                                     <SheetClose
                                         render={<Link href="/contact" />}
-                                        className="flex h-12 w-full items-center justify-center rounded-full bg-brand-navy text-sm font-medium text-white transition-colors hover:bg-brand-slate"
+                                        className="group flex h-12 w-full items-center justify-center rounded-full bg-primary text-sm font-medium text-white-text transition-colors hover:bg-primary/80"
                                     >
                                         Talk to Our Team
-                                        <ArrowUpRight className="ml-2 h-4 w-4" />
+                                        <ArrowUpRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                                     </SheetClose>
                                 </div>
                             </SheetContent>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -40,7 +39,7 @@ export default function AboutPageHero() {
                         src="/images/about-institute.png"
                         alt="Modern educational institute building"
                         fill
-                        priority
+                        preload
                         sizes="62vw"
                         className="object-cover object-[right_center]"
                     />
@@ -60,35 +59,35 @@ export default function AboutPageHero() {
                     >
                         <motion.div variants={fadeUp}>
                             <div
-                                className="inline-flex items-center gap-4 text-sm font-medium text-primary hover:text-accent"
+                                className="inline-flex items-center gap-4 text-sm font-medium text-primary"
                             >
                                 About Us
-                                <span className="h-px w-16 bg-[#174B78]/60" />
+                                <span className="h-px w-16 bg-primary/60" />
                             </div>
                         </motion.div>
 
                         <motion.p
                             variants={fadeUp}
-                            className="mt-10 text-sm font-bold uppercase tracking-[0.18em] text-brand-navy"
+                            className="mt-7 sm:mt-10 text-sm font-bold uppercase tracking-[0.18em] text-primary-text"
                         >
                             Institute Introduction
                         </motion.p>
 
                         <motion.h1
                             variants={fadeUp}
-                            className="mt-6 font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-brand-slate sm:text-5xl lg:text-[58px] xl:text-[68px]"
+                            className="mt-4 sm:mt-6 font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-primary-text sm:text-5xl lg:text-[58px] xl:text-[68px]"
                         >
                             A learning institute
                             <br className="hidden sm:block" />
                             {" "}for{" "}
-                            <span className="italic text-primary">
+                            <span className="italic text-secondary-text">
                                 ambitious minds.
                             </span>
                         </motion.h1>
 
                         <motion.p
                             variants={fadeUp}
-                            className="mt-7 max-w-162.5 text-base leading-8 text-brand-slate sm:text-lg"
+                            className="mt-7 max-w-162.5 text-base leading-8 text-muted-foreground sm:text-lg"
                         >
                             A dedicated institute for competitive exam
                             preparation and global education guidance,
@@ -97,24 +96,25 @@ export default function AboutPageHero() {
                         </motion.p>
 
                         <motion.div
-                            variants={fadeUp}
+                            // variants={fadeUp}
+                            animate='visible'
                             className="mt-10 grid grid-cols-2 gap-y-8 sm:grid-cols-4 sm:gap-0"
                         >
                             {highlights.map(({ icon: Icon, label, sublabel }, index) => (
                                 <div
                                     key={label}
                                     className={`flex flex-col items-start gap-3 px-2 sm:px-4 ${
-                                        index > 0 ? "sm:border-l sm:border-brand-navy/15" : ""
+                                        index > 0 ? "sm:border-l sm:border-border-dark/15" : ""
                                     }`}
                                 >
-                                    <div className="flex h-15.5 w-15.5 items-center justify-center rounded-2xl border border-brand-navy/10 bg-white shadow-sm">
+                                    <div className="flex h-15.5 w-15.5 items-center justify-center rounded-2xl border border-border-dark/10 bg-secondary shadow-sm">
                                         <Icon
-                                            className="h-8 w-8 text-brand-navy"
+                                            className="h-8 w-8 text-primary-text"
                                             strokeWidth={1.5}
                                         />
                                     </div>
 
-                                    <p className="text-sm font-semibold leading-6 text-brand-navy">
+                                    <p className="text-sm font-semibold leading-6 text-primary-text">
                                         {label}
                                         <span className="block">{sublabel}</span>
                                     </p>
@@ -124,9 +124,6 @@ export default function AboutPageHero() {
                     </motion.div>
                 </div>
             </div>
-
-            {/* Bottom wave */}
-            <div className="pointer-events-none absolute bottom-0 left-0 z-20 h-12 w-full bg-background [clip-path:polygon(0_25%,12%_75%,28%_35%,43%_80%,60%_30%,75%_65%,100%_25%,100%_100%,0_100%)] sm:h-16" />
         </section>
     );
 }

@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -45,7 +44,7 @@ export default function AcademicApproach() {
     };
 
     return (
-        <section className="overflow-hidden bg-[#F5F8FD] py-20 lg:py-28">
+        <section className="overflow-hidden bg-background py-15 lg:py-25">
             <div className="mx-auto grid max-w-[1600px] gap-12 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12 lg:px-12">
 
                 {/* Classroom image */}
@@ -54,7 +53,7 @@ export default function AcademicApproach() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.8 }}
-                    className="relative min-h-[440px] overflow-hidden rounded-[36px] bg-[#DCEBFA] sm:min-h-[540px] lg:min-h-[650px] lg:rounded-r-[120px] lg:rounded-l-[36px]"
+                    className="relative min-h-110 overflow-hidden rounded-[36px] bg-background sm:min-h-135 lg:min-h-162.5 lg:rounded-r-[120px] lg:rounded-l-[36px]"
                 >
                     <Image
                         src="/images/classroom.png"
@@ -65,8 +64,8 @@ export default function AcademicApproach() {
                     />
 
                     {/* Quote card */}
-                    <div className="absolute bottom-6 left-5 max-w-[340px] rounded-[24px] border border-white/20 bg-brand-navy/90 p-6 text-white shadow-xl backdrop-blur-md sm:bottom-10 sm:left-10 sm:p-8">
-                        <span className="font-heading text-5xl leading-none text-sky-300">
+                    <div className="absolute bottom-6 left-5 max-w-85 rounded-[24px] border border-border/20 bg-primary/90 p-6 text-white-text shadow-xl backdrop-blur-md sm:bottom-10 sm:left-10 sm:p-8">
+                        <span className="font-heading text-5xl leading-none text-light-text">
                             “
                         </span>
 
@@ -76,7 +75,7 @@ export default function AcademicApproach() {
                             Achieve Higher.
                         </p>
 
-                        <div className="mt-5 h-px w-36 bg-white/50" />
+                        <div className="mt-5 h-px w-36 bg-secondary/50" />
                     </div>
                 </motion.div>
 
@@ -90,25 +89,25 @@ export default function AcademicApproach() {
                     >
                         <motion.p
                             variants={reveal}
-                            className="text-sm font-bold uppercase tracking-[0.18em] text-brand-navy"
+                            className="text-sm font-bold uppercase tracking-[0.18em] text-primary-text"
                         >
                             Our Academic Approach
-                            <span className="ml-5 inline-block h-px w-16 bg-brand-navy/50 align-middle" />
+                            <span className="ml-5 inline-block h-px w-16 bg-primary-text/50 align-middle" />
                         </motion.p>
 
                         <motion.h2
                             variants={reveal}
-                            className="mt-6 font-heading text-4xl font-semibold leading-[1.08] text-brand-navy sm:text-5xl lg:text-[60px]"
+                            className="mt-5 sm:mt-6 font-heading text-4xl font-semibold leading-[1.08] text-primary-text sm:text-5xl lg:text-[60px]"
                         >
                             Our Academic
-                            <span className="block italic text-[#245D89]">
+                            <span className="block italic text-secondary-text">
                                 Approach
                             </span>
                         </motion.h2>
 
                         <motion.p
                             variants={reveal}
-                            className="mt-6 max-w-2xl text-base leading-8 text-brand-slate sm:text-lg"
+                            className="mt-5 sm:mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg"
                         >
                             A structured and student-focused approach that
                             combines expert teaching, strategic preparation
@@ -134,18 +133,18 @@ export default function AcademicApproach() {
                                         duration: 0.55,
                                         delay: index * 0.1,
                                     }}
-                                    className="flex min-h-[145px] items-start gap-4 rounded-[24px] border border-white bg-white p-5 shadow-[0_8px_30px_rgba(30,70,120,0.05)] sm:p-6"
+                                    className="flex min-h-36.25 items-start gap-4 rounded-[24px] border border-border bg-background p-5 shadow-[0_8px_30px_rgba(30,70,120,0.05)] sm:p-6"
                                 >
-                                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#EAF3FD] text-brand-navy">
+                                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-muted text-primary-text shadow-md">
                                         <Icon className="h-8 w-8" strokeWidth={1.7} />
                                     </div>
 
                                     <div>
-                                        <h3 className="font-heading text-lg font-semibold leading-tight text-brand-navy sm:text-xl">
+                                        <h3 className="font-heading text-lg font-semibold leading-tight text-primary-text sm:text-xl">
                                             {item.title}
                                         </h3>
 
-                                        <p className="mt-2 text-sm leading-6 text-brand-slate">
+                                        <p className="mt-2 text-sm leading-6 text-muted-foreground">
                                             {item.description}
                                         </p>
                                     </div>

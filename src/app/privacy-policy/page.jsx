@@ -6,14 +6,13 @@ import PrivacyContactSection from "@/components/sections/privacy/PrivacyContactS
 export default function PrivacyPolicyPage() {
     return (
         <>
-            {/* <PrivacyPolicyHero lastUpdated="17 December 2026" />
+            <PrivacyPolicyHero lastUpdated="17 December 2026" />
             <PrivacyPolicySection />
             <PrivacyContactSection
                 email="YOUR_PRIVACY_EMAIL"
                 phone="YOUR_CONTACT_NUMBER"
                 address="YOUR_VERIFIED_ADDRESS"
-            /> */}
-            Privacy Policy
+            />
         </>
     );
 }

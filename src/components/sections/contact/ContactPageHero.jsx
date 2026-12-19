@@ -30,7 +30,6 @@ export default function ContactPageHero() {
     return (
         <section className="relative isolate overflow-hidden bg-background">
             <div className="relative mx-auto min-h-170 max-w-[1600px] overflow-hidden">
-
                 {/* Reception image */}
                 <motion.div
                     initial={{
@@ -66,19 +65,19 @@ export default function ContactPageHero() {
                         {/* Section label */}
                         <motion.p
                             variants={reveal}
-                            className="text-sm font-bold uppercase tracking-[0.18em] text-brand-navy"
+                            className="text-sm font-bold uppercase tracking-[0.18em] text-primary-text"
                         >
                             Contact Us
-                            <span className="ml-5 inline-block h-px w-16 bg-brand-navy/50 align-middle" />
+                            <span className="ml-5 inline-block h-px w-16 bg-primary/50 align-middle" />
                         </motion.p>
 
                         {/* Heading */}
                         <motion.h1
                             variants={reveal}
-                            className="mt-8 font-heading text-5xl font-semibold leading-[1.05] text-brand-navy sm:text-6xl lg:text-[76px]"
+                            className="mt-6 sm:mt-8 font-heading text-5xl font-semibold leading-[1.05] text-primary-text sm:text-6xl lg:text-[76px]"
                         >
                             Get in Touch
-                            <span className="block italic text-[#245D89]">
+                            <span className="block italic text-secondary-text">
                                 With Us
                             </span>
                         </motion.h1>
@@ -86,7 +85,7 @@ export default function ContactPageHero() {
                         {/* Description */}
                         <motion.p
                             variants={reveal}
-                            className="mt-7 max-w-162.5 text-base leading-8 text-brand-navy sm:text-lg"
+                            className="mt-6 sm:mt-7 max-w-162.5 text-base leading-7 sm:leading-8 text-muted-foreground sm:text-lg"
                         >
                             Have a question or need guidance? We are here
                             to help you with course details, academic
@@ -101,19 +100,19 @@ export default function ContactPageHero() {
                             {contactHighlights.map(({ icon: Icon, label, sublabel }, index) => (
                                 <div
                                     key={label}
-                                    className={`flex flex-col items-start gap-3 px-2 sm:px-4 ${index > 0
-                                            ? "sm:border-l sm:border-brand-navy/20"
-                                            : ""
+                                    className={`flex flex-col items-center sm:items-start gap-3 px-2 sm:px-4 ${index > 0
+                                        ? "sm:border-l sm:border-border-dark/20"
+                                        : ""
                                         }`}
                                 >
-                                    <div className="flex h-16.5 w-16.5 items-center justify-center rounded-2xl border border-[#DCE9F8] bg-[#EEF5FD] text-brand-navy">
+                                    <div className="flex h-15 w-15 sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-border bg-light-text/25 text-primary-text">
                                         <Icon
-                                            className="h-9 w-9"
+                                            className="h-7 w-7 sm:h- sm:w-8"
                                             strokeWidth={1.6}
                                         />
                                     </div>
 
-                                    <p className="text-sm font-semibold leading-6 text-brand-navy sm:text-base">
+                                    <p className="text-sm font-semibold leading-6 text-primary-text sm:text-base">
                                         {label}
                                         <span className="block">{sublabel}</span>
                                     </p>

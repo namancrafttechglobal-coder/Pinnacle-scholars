@@ -15,7 +15,7 @@ export default function Logo() {
                 alt="Pinnacle Scholars Logo"
                 width={100}
                 height={100}
-                className="h-auto w-auto"
+                className="h-12 sm:h-auto w-auto"
             />
         </Link>
     );

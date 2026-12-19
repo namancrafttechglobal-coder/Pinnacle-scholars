@@ -1,7 +1,6 @@
 'use client'
 
 import Link from "next/link";
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import {
     GraduationCap,
@@ -31,8 +30,8 @@ export default function CTASection() {
     };
 
     return (
-        <section className="bg-brand-ivory px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
-            <div className="relative isolate mx-auto flex min-h-145 max-w-360 items-center overflow-hidden rounded-[28px] bg-brand-navy sm:min-h-155 lg:min-h-160">
+        <section className="bg-secondary px-4 py-10 sm:px-8 lg:px-12 lg:py-13">
+            <div className="relative isolate mx-auto flex min-h-145 max-w-360 items-center overflow-hidden rounded-[28px] bg-primary sm:min-h-155 lg:min-h-160">
 
                 {/* Student background image */}
                 <div
@@ -43,7 +42,7 @@ export default function CTASection() {
                 />
 
                 {/* Dark overlay for text readability */}
-                <div className="absolute inset-0 -z-10 bg-linear-to-r from-brand-navy via-brand-navy/95 to-brand-navy/20" />
+                <div className="absolute inset-0 -z-10 bg-linear-to-r from-primary via-primary/95 to-primary/20" />
 
                 <div className="relative z-10 grid w-full items-center gap-12 px-7 py-16 sm:px-12 lg:grid-cols-[1.2fr_0.8fr] lg:px-16 lg:py-20">
 
@@ -56,7 +55,7 @@ export default function CTASection() {
                         className="max-w-175"
                     >
                         <motion.div variants={fadeUp}>
-                            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-sky-400/20 px-5 py-3 text-sm font-medium text-sky-200">
+                            <span className="inline-flex items-center gap-2 rounded-full border border-secondary/10 bg-silver/20 px-5 py-3 text-sm font-medium text-light-text">
                                 <GraduationCap className="h-5 w-5" />
                                 Take the Next Step
                             </span>
@@ -64,19 +63,19 @@ export default function CTASection() {
 
                         <motion.h2
                             variants={fadeUp}
-                            className="mt-7 font-heading text-4xl font-semibold leading-[1.12] text-white sm:text-5xl lg:text-6xl"
+                            className="mt-7 font-heading text-3xl font-semibold leading-[1.12] text-white-text sm:text-5xl lg:text-6xl"
                         >
                             Ready to achieve
                             <br />
                             your{" "}
-                            <span className="italic text-sky-300">
+                            <span className="italic text-light-text">
                                 academic goals?
                             </span>
                         </motion.h2>
 
                         <motion.p
                             variants={fadeUp}
-                            className="mt-7 max-w-162.5 text-base leading-8 text-white/80 sm:text-lg"
+                            className="mt-7 max-w-162.5 text-sm leading-7 text-white-text/80 sm:text-lg"
                         >
                             Get the right guidance, structured preparation
                             and a supportive learning environment to move
@@ -89,15 +88,15 @@ export default function CTASection() {
                         >
                             <Link
                                 href="/contact"
-                                className="inline-flex h-14 items-center justify-center gap-3 rounded-2xl bg-white px-7 font-semibold text-brand-navy transition hover:bg-sky-100"
+                                className="group inline-flex h-12 sm:h-14 items-center justify-center gap-3 rounded-2xl bg-background/90 px-7 font-semibold text-primary-text transition hover:bg-background"
                             >
                                 Enquire Now
-                                <ArrowRight className="h-5 w-5" />
+                                <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
                             </Link>
 
                             <Link
                                 href="/contact"
-                                className="inline-flex h-14 items-center justify-center gap-3 rounded-2xl border border-white/80 px-7 font-semibold text-white transition hover:bg-white/10"
+                                className="inline-flex h-12 sm:h-14 items-center justify-center gap-3 rounded-2xl border border-border/80 px-7 font-semibold text-white-text transition hover:bg-background/90 hover:text-primary-text"
                             >
                                 <Phone className="h-5 w-5" />
                                 Talk to a Counsellor
@@ -119,9 +118,9 @@ export default function CTASection() {
                             return (
                                 <div
                                     key={feature.title}
-                                    className="flex w-67.5 items-center gap-4 rounded-3xl border border-white/30 bg-brand-navy/50 p-4 text-white shadow-xl backdrop-blur-md"
+                                    className="flex w-67.5 items-center gap-4 rounded-3xl border border-border/30 bg-primary/50 p-4 text-white-text shadow-xl backdrop-blur-md"
                                 >
-                                    <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-sky-400/30 text-sky-100">
+                                    <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-silver/20 text-light-text">
                                         <Icon className="h-8 w-8" />
                                     </span>
 
