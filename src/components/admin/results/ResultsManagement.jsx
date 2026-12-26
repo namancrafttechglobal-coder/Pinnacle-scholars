@@ -1,24 +1,56 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Trophy, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { studentResults } from "@/data/results";
+import { toast } from "@/components/ui/toast";
 import ResultsToolbar from "./ResultsToolbar";
 import ResultsList from "./ResultsList";
 import ResultFormDialog from "./ResultFormDialog";
 import ResultDeleteDialog from "./ResultDeleteDialog";
 
 export default function ResultsManagement() {
-    const [items, setItems] = useState(studentResults);
+    const [items, setItems] = useState([]);
+    const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState("");
     const [dialogOpen, setDialogOpen] = useState(false);
     const [selectedResult, setSelectedResult] = useState(null);
     const [exam, setExam] = useState("all");
     const [deleteOpen, setDeleteOpen] = useState(false);
     const [resultToDelete, setResultToDelete] = useState(null);
+
+    useEffect(() => {
+        async function fetchResults() {
+            try {
+                const response = await fetch("/api/admin/results", {
+                    cache: "no-store",
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Unable to fetch results."
+                    );
+                }
+
+                setItems(data.results || []);
+            } catch (error) {
+                console.error("Results fetch error:", error);
+
+                toast.add({
+                    type: "error",
+                    description: error.message || "Failed to load results.",
+                });
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        fetchResults();
+    }, []);
 
     const filteredResults = items.filter((result) => {
         const query = search.trim().toLowerCase();
@@ -44,16 +76,61 @@ export default function ResultsManagement() {
         setDialogOpen(true);
     }
 
-    function handleSaveResult(result) {
-        setItems((current) => {
-            const exists = current.some((item) => item.id === result.id);
+    async function handleSaveResult(formData) {
+        const isEditing = Boolean(selectedResult);
 
-            return exists
-                ? current.map((item) =>
-                    item.id === result.id ? result : item
-                )
-                : [...current, result];
-        });
+        const url = isEditing
+            ? `/api/admin/results/${selectedResult.id}`
+            : "/api/admin/results";
+
+        try {
+            const response = await fetch(url, {
+                method: isEditing ? "PUT" : "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(formData),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to save student result."
+                );
+            }
+
+            if (isEditing) {
+                setItems((current) =>
+                    current.map((item) =>
+                        item.id === selectedResult.id ? data.result : item
+                    )
+                );
+
+                toast.add({
+                    type: "success",
+                    description: "Result updated successfully.",
+                });
+            } else {
+                setItems((current) => [data.result, ...current]);
+
+                toast.add({
+                    type: "success",
+                    description: "Result added successfully.",
+                });
+            }
+
+            return true;
+        } catch (error) {
+            console.error("Result save error:", error);
+
+            toast.add({
+                type: "error",
+                description: error.message || "Unable to save result.",
+            });
+
+            throw error;
+        }
     }
 
     function handleDeleteResult(result) {
@@ -61,13 +138,46 @@ export default function ResultsManagement() {
         setDeleteOpen(true);
     }
 
-    function confirmDeleteResult() {
-        setItems((current) =>
-            current.filter((item) => item.id !== resultToDelete?.id)
-        );
+    async function confirmDeleteResult() {
+        if (!resultToDelete) return false;
 
-        setDeleteOpen(false);
-        setResultToDelete(null);
+        try {
+            const response = await fetch(
+                `/api/admin/results/${resultToDelete.id}`,
+                { method: "DELETE" }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to delete student result."
+                );
+            }
+
+            setItems((current) =>
+                current.filter((item) => item.id !== resultToDelete.id)
+            );
+
+            setDeleteOpen(false);
+            setResultToDelete(null);
+
+            toast.add({
+                type: "success",
+                description: "Result deleted successfully.",
+            });
+
+            return true;
+        } catch (error) {
+            console.error("Result delete error:", error);
+
+            toast.add({
+                type: "error",
+                description: error.message || "Unable to delete result.",
+            });
+
+            return false;
+        }
     }
 
     return (
@@ -100,7 +210,11 @@ export default function ResultsManagement() {
                         </span>
                     </div>
 
-                    <Button className="gap-2" onClick={handleAddResult}>
+                    <Button
+                        className="gap-2"
+                        onClick={handleAddResult}
+                        disabled={loading}
+                    >
                         <Plus size={17} />
                         Add Result
                     </Button>
@@ -117,11 +231,17 @@ export default function ResultsManagement() {
                     filteredCount={filteredResults.length}
                 />
 
-                <ResultsList
-                    results={filteredResults}
-                    onEdit={handleEditResult}
-                    onDelete={handleDeleteResult}
-                />
+                {loading ? (
+                    <div className="py-16 text-center text-sm text-muted-foreground">
+                        Loading results...
+                    </div>
+                ) : (
+                    <ResultsList
+                        results={filteredResults}
+                        onEdit={handleEditResult}
+                        onDelete={handleDeleteResult}
+                    />
+                )}
 
                 <ResultFormDialog
                     open={dialogOpen}
@@ -132,7 +252,13 @@ export default function ResultsManagement() {
 
                 <ResultDeleteDialog
                     open={deleteOpen}
-                    onOpenChange={setDeleteOpen}
+                    onOpenChange={(open) => {
+                        setDeleteOpen(open);
+
+                        if (!open) {
+                            setResultToDelete(null);
+                        }
+                    }}
                     result={resultToDelete}
                     onConfirm={confirmDeleteResult}
                 />

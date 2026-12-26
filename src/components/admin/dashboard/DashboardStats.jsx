@@ -1,3 +1,6 @@
+
+import { Suspense } from "react";
+import { connection } from "next/server";
 import {
     Users,
     BookOpen,
@@ -5,35 +8,64 @@ import {
     MessageSquareQuote,
     ArrowUpRight,
 } from "lucide-react";
+import { sql } from "@/lib/db";
 
-const stats = [
-    {
-        label: "Total Faculty",
-        value: "--",
-        description: "Faculty members",
-        icon: Users,
-    },
-    {
-        label: "Total Courses",
-        value: "--",
-        description: "Active programmes",
-        icon: BookOpen,
-    },
-    {
-        label: "Achievements",
-        value: "--",
-        description: "Published results",
-        icon: Trophy,
-    },
-    {
-        label: "Testimonials",
-        value: "--",
-        description: "Student experiences",
-        icon: MessageSquareQuote,
-    },
-];
+async function DashboardStatsContent() {
+    await connection();
 
-export default function DashboardStats() {
+    let counts = {
+        faculty: "—",
+        courses: "—",
+        results: "—",
+        testimonials: "—",
+    };
+
+    try {
+        const [data] = await sql`
+            SELECT
+                (SELECT COUNT(*) FROM faculty) AS faculty,
+                (SELECT COUNT(*) FROM courses) AS courses,
+                (SELECT COUNT(*) FROM student_results) AS results,
+                (SELECT COUNT(*) FROM student_testimonials) AS testimonials
+        `;
+
+        counts = {
+            faculty: Number(data.faculty).toLocaleString("en-IN"),
+            courses: Number(data.courses).toLocaleString("en-IN"),
+            results: Number(data.results).toLocaleString("en-IN"),
+            testimonials: Number(data.testimonials).toLocaleString("en-IN"),
+        };
+    } catch (error) {
+        console.error("Dashboard stats error:", error);
+    }
+
+    const stats = [
+        {
+            label: "Total Faculty",
+            value: counts.faculty,
+            description: "Faculty members",
+            icon: Users,
+        },
+        {
+            label: "Total Courses",
+            value: counts.courses,
+            description: "Active programmes",
+            icon: BookOpen,
+        },
+        {
+            label: "Achievements",
+            value: counts.results,
+            description: "Published results",
+            icon: Trophy,
+        },
+        {
+            label: "Testimonials",
+            value: counts.testimonials,
+            description: "Student experiences",
+            icon: MessageSquareQuote,
+        },
+    ];
+
     return (
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {stats.map((stat) => {
@@ -72,5 +104,38 @@ export default function DashboardStats() {
                 );
             })}
         </section>
+    );
+}
+
+function StatsFallback() {
+    const items = [
+        "Total Faculty",
+        "Total Courses",
+        "Achievements",
+        "Testimonials",
+    ];
+
+    return (
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {items.map((label) => (
+                <article
+                    key={label}
+                    className="min-w-0 animate-pulse rounded-xl border border-border bg-card p-5"
+                >
+                    <div className="size-11 rounded-xl bg-muted" />
+                    <div className="mt-5 h-4 w-28 rounded bg-muted" />
+                    <div className="mt-3 h-8 w-16 rounded bg-muted" />
+                    <div className="mt-2 h-3 w-24 rounded bg-muted" />
+                </article>
+            ))}
+        </section>
+    );
+}
+
+export default function DashboardStats() {
+    return (
+        <Suspense fallback={<StatsFallback />}>
+            <DashboardStatsContent />
+        </Suspense>
     );
 }

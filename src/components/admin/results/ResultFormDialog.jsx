@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import ImageUploadField from "@/components/admin/shared/ImageUploadField";
 
 const emptyResult = {
     name: "",
@@ -28,6 +29,8 @@ export default function ResultFormDialog({
 }) {
     const [form, setForm] = useState(emptyResult);
     const [error, setError] = useState("");
+    const [uploading, setUploading] = useState(false);
+    const [saving, setSaving] = useState(false);
 
     useEffect(() => {
         if (open) {
@@ -43,8 +46,10 @@ export default function ResultFormDialog({
         }));
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
+
+        if (uploading || saving) return;
 
         if (
             !form.name.trim() ||
@@ -56,12 +61,26 @@ export default function ResultFormDialog({
             return;
         }
 
-        onSave({
-            ...form,
-            id: result?.id || `result-${Date.now()}`,
-        });
+        setSaving(true);
+        setError("");
 
-        onOpenChange(false);
+        try {
+            const success = await onSave({
+                ...form,
+                name: form.name.trim(),
+                exam: form.exam.trim(),
+                achievement: form.achievement.trim(),
+                image: form.image.trim(),
+            });
+
+            if (success) {
+                onOpenChange(false);
+            }
+        } catch (error) {
+            setError(error.message || "Unable to save student result.");
+        } finally {
+            setSaving(false);
+        }
     }
 
     return (
@@ -82,6 +101,7 @@ export default function ResultFormDialog({
                         <label className="text-sm font-medium text-foreground">
                             Student Name *
                         </label>
+
                         <Input
                             value={form.name}
                             onChange={(event) =>
@@ -95,6 +115,7 @@ export default function ResultFormDialog({
                         <label className="text-sm font-medium text-foreground">
                             Exam *
                         </label>
+
                         <Input
                             value={form.exam}
                             onChange={(event) =>
@@ -108,6 +129,7 @@ export default function ResultFormDialog({
                         <label className="text-sm font-medium text-foreground">
                             Achievement *
                         </label>
+
                         <Input
                             value={form.achievement}
                             onChange={(event) =>
@@ -117,34 +139,42 @@ export default function ResultFormDialog({
                         />
                     </div>
 
-                    <div className="space-y-2">
-                        <label className="text-sm font-medium text-foreground">
-                            Student Image Path *
-                        </label>
-                        <Input
-                            value={form.image}
-                            onChange={(event) =>
-                                updateField("image", event.target.value)
-                            }
-                            placeholder="/images/results/student-01.png"
-                        />
-                    </div>
+                    <ImageUploadField
+                        label="Student Image"
+                        value={form.image}
+                        onChange={(value) => updateField("image", value)}
+                        folder="results"
+                        uploadUrl="/api/admin/results/upload"
+                        onUploadingChange={setUploading}
+                    />
 
                     {error && (
-                        <p className="text-sm text-destructive">{error}</p>
+                        <p role="alert" className="text-sm text-destructive">
+                            {error}
+                        </p>
                     )}
 
                     <DialogFooter className="gap-2 pt-2">
                         <Button
                             type="button"
                             variant="outline"
+                            disabled={saving}
                             onClick={() => onOpenChange(false)}
                         >
                             Cancel
                         </Button>
 
-                        <Button type="submit">
-                            {result ? "Save Changes" : "Add Result"}
+                        <Button
+                            type="submit"
+                            disabled={uploading || saving}
+                        >
+                            {uploading
+                                ? "Uploading..."
+                                : saving
+                                    ? "Saving..."
+                                    : result
+                                        ? "Save Changes"
+                                        : "Add Result"}
                         </Button>
                     </DialogFooter>
                 </form>
