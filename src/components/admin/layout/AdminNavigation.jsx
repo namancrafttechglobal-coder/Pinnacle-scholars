@@ -18,6 +18,7 @@ const navigation = [
     { label: "Courses", href: "/admin/courses", icon: BookOpen },
     { label: "Results", href: "/admin/results", icon: Trophy },
     { label: "Testimonials", href: "/admin/testimonials", icon: MessageSquareQuote },
+    { label: "Settings", href: "/admin/settings", icon: Settings  },
 ];
 
 export default function AdminNavigation({ compact = false, onNavigate }) {

@@ -10,10 +10,8 @@ export default function AdminDashboardPage() {
 
             <DashboardStats />
 
-            <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-                <DashboardQuickActions />
-                <DashboardActivity />
-            </div>
+            <DashboardActivity />
+
         </div>
     );
 }
