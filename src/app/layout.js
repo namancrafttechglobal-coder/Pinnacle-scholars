@@ -1,7 +1,6 @@
 import { Inter, Playfair_Display, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Footer from "@/components/layout/Footer";
-import Navbar from "@/components/layout/Navbar";
+import { Toaster } from "@/components/ui/toast"
 
 const inter = Inter({
   variable: "--font-inter",
@@ -37,10 +36,9 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${inter.variable} ${playfair.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-screen flex flex-col font-sans">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+      <body className="min-h-screen font-sans">
+        <main>{children}</main>
+        <Toaster />
       </body>
     </html>
   );

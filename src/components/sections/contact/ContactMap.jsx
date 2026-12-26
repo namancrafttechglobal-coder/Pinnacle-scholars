@@ -34,9 +34,8 @@ export default function ContactMap() {
     if (!contactInfo.address) return null;
 
     return (
-        <section className="relative overflow-hidden bg-background px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <section className="relative overflow-hidden bg-background px-5 py-15 sm:px-8 lg:px-12 lg:py-25">
             <div className="relative z-10 mx-auto grid max-w-[1600px] items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
-
                 {/* Location information */}
                 <motion.div
                     initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -25 }}
@@ -44,30 +43,30 @@ export default function ContactMap() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
                 >
-                    <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-navy">
+                    <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary">
                         Our Location
-                        <span className="ml-5 inline-block h-px w-16 bg-brand-navy/50 align-middle" />
+                        <span className="ml-5 inline-block h-px w-16 bg-primary/50 align-middle" />
                     </p>
 
-                    <h2 className="mt-6 font-heading text-4xl font-semibold leading-tight text-brand-navy sm:text-5xl lg:text-6xl">
+                    <h2 className="mt-5 sm:mt-6 font-heading text-4xl font-semibold leading-tight text-primary sm:text-5xl lg:text-6xl">
                         Find Us on the{" "}
-                        <span className="italic text-[#245D89]">Map</span>
+                        <span className="italic text-secondary-text">Map</span>
                     </h2>
 
-                    <p className="mt-5 max-w-xl text-base leading-8 text-brand-navy sm:text-lg">
+                    <p className="mt-5 max-w-xl text-base leading-7 sm:leading-8 text-muted-foreground sm:text-lg">
                         Visit our institute and explore our academic
                         environment, meet our faculty and get personalised
                         guidance.
                     </p>
 
-                    <div className="mt-9 space-y-6">
+                    <div className="mt-8 sm:mt-9 space-y-5 sm:space-y-6">
                         {locationDetails.map(({ icon: Icon, title, description }) => (
                             <div key={title} className="flex items-center gap-5">
-                                <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-[#E5F0FC] text-primary-text">
-                                    <Icon className="h-7 w-7" strokeWidth={1.6} />
+                                <div className="flex h-12 w-12 sm:h-13 sm:w-13 shrink-0 items-center justify-center rounded-2xl bg-light-text/25 text-primary-text">
+                                    <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.6} />
                                 </div>
 
-                                <div className="min-w-0 border-l border-[#B9D4EE] pl-5">
+                                <div className="min-w-0 border-l border-light-text/70 pl-5">
                                     <h3 className="text-lg font-bold text-primary-text sm:text-xl">
                                         {title}
                                     </h3>
@@ -85,18 +84,18 @@ export default function ContactMap() {
                                 href={contactInfo.googleMapsUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex h-14 items-center gap-3 rounded-2xl bg-brand-navy px-6 font-semibold text-white transition hover:bg-brand-slate"
+                                className="inline-flex group h-13 sm:h-14 items-center gap-3 rounded-2xl bg-primary px-6 font-semibold text-white-text transition hover:bg-primary/90"
                             >
                                 <Navigation className="h-5 w-5" />
                                 Get Directions
-                                <span className="text-xl">→</span>
+                                <span className="transition-transform duration-300 group-hover:translate-x-1 text-xl">→</span>
                             </a>
                         )}
 
                         {contactInfo.phone && (
                             <a
                                 href={`tel:${contactInfo.phone}`}
-                                className="inline-flex h-14 items-center gap-3 rounded-2xl border border-[#A9C9E8] px-6 font-semibold text-brand-navy transition hover:bg-white"
+                                className="inline-flex h-13 sm:h-14 items-center gap-3 rounded-2xl border border-light-text/70 px-6 font-semibold text-primary transition hover:bg-primary hover:text-white-text"
                             >
                                 <Phone className="h-5 w-5" />
                                 Call Us Now
@@ -114,7 +113,7 @@ export default function ContactMap() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8 }}
-                    className="relative min-h-[380px] overflow-hidden rounded-[28px] border border-[#BDD7F0] bg-white p-2 shadow-[0_12px_35px_rgba(30,70,120,0.08)] sm:min-h-[480px]"
+                    className="relative min-h-95 overflow-hidden rounded-[28px] border border-light-text/70 bg-secondary p-2 shadow-[0_12px_35px_rgba(30,70,120,0.08)] sm:min-h-120"
                 >
                     {contactInfo.googleMapsEmbedUrl ? (
                         <iframe
@@ -128,12 +127,12 @@ export default function ContactMap() {
                             allowFullScreen
                         />
                     ) : (
-                        <div className="flex h-full min-h-[380px] flex-col items-center justify-center rounded-[22px] bg-[#EDF3FA] p-8 text-center sm:min-h-[480px]">
-                            <MapPin className="h-14 w-14 text-brand-navy" />
-                            <h3 className="mt-5 font-heading text-2xl font-semibold text-brand-navy">
+                        <div className="flex h-full min-h-95 flex-col items-center justify-center rounded-[22px] bg-light-text/30 p-8 text-center sm:min-h-120">
+                            <MapPin className="h-14 w-14 text-primary" />
+                            <h3 className="mt-5 font-heading text-2xl font-semibold text-primary-text">
                                 Institute Location
                             </h3>
-                            <p className="mt-2 max-w-sm text-sm leading-6 text-brand-slate">
+                            <p className="mt-2 max-w-sm text-sm leading-6 text-primary-text/70">
                                 Add your Google Maps embed URL to display the
                                 interactive location here.
                             </p>

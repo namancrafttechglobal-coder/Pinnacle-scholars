@@ -1,4 +1,38 @@
 
+export const courseCategories = [
+    {
+        id: "engineering",
+        title: "Engineering",
+        slug: "engineering",
+        description: "Preparation for national-level engineering entrance examinations.",
+    },
+    {
+        id: "medical",
+        title: "Medical",
+        slug: "medical",
+        description: "Preparation for medical entrance examinations and admissions.",
+    },
+    {
+        id: "university",
+        title: "University & Foundation",
+        slug: "university-foundation",
+        description: "Academic foundation and university entrance preparation.",
+    },
+    {
+        id: "international",
+        title: "International Education",
+        slug: "international-education",
+        description: "International examination preparation and study abroad guidance.",
+    },
+    {
+        id: "competitive",
+        title: "Other Competitive Examinations",
+        slug: "other-competitive-exams",
+        description: "Preparation for other competitive and entrance examinations.",
+    },
+];
+
+
 export const courses = [
     {
         id: "jee",

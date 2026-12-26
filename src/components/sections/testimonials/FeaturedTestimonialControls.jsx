@@ -20,8 +20,8 @@ export default function FeaturedTestimonialControls({
                         onClick={() => onSelect(index)}
                         aria-label={`Show testimonial ${index + 1}`}
                         aria-current={activeIndex === index ? "true" : undefined}
-                        className={`h-3.5 w-3.5 rounded-full transition-all duration-300 ${activeIndex === index
-                                ? "scale-110 bg-[#174B78]"
+                        className={`h-3 w-3 sm:h-3.5 sm:w-3.5 rounded-full transition-all duration-300 ${activeIndex === index
+                                ? "scale-110 bg-primary"
                                 : "bg-gray-300 hover:bg-gray-400"
                             }`}
                     />
@@ -34,7 +34,7 @@ export default function FeaturedTestimonialControls({
                     type="button"
                     onClick={onPrevious}
                     aria-label="Previous testimonial"
-                    className="flex h-12 w-12 items-center justify-center rounded-full border border-[#B8D0E8] text-brand-navy transition hover:bg-[#E5F1FC]"
+                    className="flex h-12 w-12 items-center justify-center rounded-full border border-light-text/50 bg-secondary text-primary-text transition hover:bg-light-text/30"
                 >
                     <ArrowLeft className="h-5 w-5" />
                 </button>
@@ -43,7 +43,7 @@ export default function FeaturedTestimonialControls({
                     type="button"
                     onClick={onNext}
                     aria-label="Next testimonial"
-                    className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-navy text-white transition hover:bg-[#174B78]"
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white-text transition hover:bg-primary/90"
                 >
                     <ArrowRight className="h-5 w-5" />
                 </button>

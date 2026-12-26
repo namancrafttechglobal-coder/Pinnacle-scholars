@@ -124,11 +124,11 @@
   --border: #F4F6F8;
   --border-dark: #102746;
   --input: #E5E1D8;
-  --ring: #C5A46D;
+  --ring: #102746;
 
   /* Chart Colors */
   --chart-1: #102746;
-  --chart-2: #C5A46D;
+  --chart-2: #102746;
   --chart-3: #64748B;
   --chart-4: #26364F;
   --chart-5: #D6C5A5;
@@ -141,7 +141,7 @@
   --sidebar-accent: #F0EEE8;
   --sidebar-accent-foreground: #102746;
   --sidebar-border: #E5E1D8;
-  --sidebar-ring: #C5A46D;
+  --sidebar-ring: #102746;
 
   --radius: 0.625rem;
 }

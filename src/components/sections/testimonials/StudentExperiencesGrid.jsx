@@ -24,7 +24,7 @@ export default function StudentExperiencesGrid() {
     }, [activeCategory]);
 
     return (
-        <section id="student-experiences" className="overflow-hidden bg-background py-16 sm:py-20 lg:py-24">
+        <section id="student-experiences" className="overflow-hidden bg-background py-15 sm:py-20 lg:py-24">
             <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
                 <StudentExperiencesHeader
                     activeCategory={activeCategory}
@@ -55,23 +55,23 @@ export default function StudentExperiencesGrid() {
                 </motion.div>
 
                 {filteredStudents.length === 0 && (
-                    <p className="py-12 text-center text-brand-slate">
+                    <p className="py-12 text-center text-dark-text">
                         No testimonials available in this category yet.
                     </p>
                 )}
 
                 <div className="mt-10 flex items-center justify-center gap-5">
-                    <span className="hidden h-px w-20 bg-linear-to-r from-transparent to-brand-navy/70 sm:block lg:w-32" />
+                    <span className="hidden h-px w-20 bg-linear-to-r from-transparent to-primary/70 sm:block lg:w-32" />
 
                     <Link
                         href="/contact"
-                        className="group inline-flex items-center gap-3 rounded-full bg-brand-navy px-7 py-4 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#174B78] hover:shadow-xl"
+                        className="group inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-white-text shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-primary/90 hover:shadow-xl"
                     >
                         View More Testimonials
                         <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
 
-                    <span className="hidden h-px w-20 bg-linear-to-l from-transparent to-brand-navy/70 sm:block lg:w-32" />
+                    <span className="hidden h-px w-20 bg-linear-to-l from-transparent to-primary/70 sm:block lg:w-32" />
                 </div>
             </div>
         </section>

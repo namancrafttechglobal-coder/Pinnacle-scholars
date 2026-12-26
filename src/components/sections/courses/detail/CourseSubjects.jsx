@@ -54,12 +54,12 @@ export default function CourseSubjects({ subjects = [] }) {
 
                     <h2 className="font-heading text-4xl font-semibold leading-tight text-brand-navy sm:text-5xl md:text-6xl">
                         Subject-Focused{" "}
-                        <span className="italic text-blue-600">
+                        <span className="italic text-secondary-text">
                             Preparation
                         </span>
                     </h2>
 
-                    <p className="mt-4 text-base leading-7 text-[#526174] sm:text-lg">
+                    <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
                         Explore the core subjects covered in this programme
                         and develop a strong foundation through focused learning.
                     </p>

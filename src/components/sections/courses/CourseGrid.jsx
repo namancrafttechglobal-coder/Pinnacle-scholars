@@ -48,23 +48,23 @@ export default function CourseGrid() {
                 {/* Section Header */}
                 <div className="mx-auto mb-12 max-w-5xl text-center">
                     <div className="mb-3 flex items-center justify-center gap-4">
-                        <span className="h-px w-12 bg-[#2563EB]" />
+                        <span className="h-px w-12 bg-primary" />
 
-                        <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-navy sm:text-sm">
+                        <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary-text sm:text-sm">
                             Our Programmes
                         </span>
 
-                        <span className="h-px w-12 bg-[#2563EB]" />
+                        <span className="h-px w-12 bg-primary" />
                     </div>
 
                     <h2 className="font-heading text-3xl font-bold leading-tight text-brand-navy sm:text-4xl lg:text-5xl">
                         Courses Designed for{" "}
-                        <span className="italic text-[#2563EB]">
+                        <span className="italic text-secondary-text">
                             Your Success
                         </span>
                     </h2>
 
-                    <p className="mx-auto mt-4 max-w-4xl text-sm leading-7 text-slate-600 sm:text-base">
+                    <p className="mx-auto mt-4 max-w-4xl text-sm leading-7 text-muted-foreground sm:text-base">
                         Comprehensive and result-oriented programmes for
                         competitive exams, higher education and global
                         opportunities.
@@ -79,7 +79,7 @@ export default function CourseGrid() {
                         return (
                             <article
                                 key={course.id}
-                                className="group flex flex-col overflow-hidden rounded-[25px] border border-blue-100 bg-white shadow-[0_8px_25px_rgba(20,55,95,0.07)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_35px_rgba(20,55,95,0.13)]"
+                                className="group flex flex-col overflow-hidden rounded-[25px] border border-blue-100 bg-white-text shadow-[0_8px_25px_rgba(20,55,95,0.07)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_35px_rgba(20,55,95,0.13)]"
                             >
                                 {/* Course Image */}
                                 <div className="relative h-52.5 shrink-0 overflow-hidden bg-[#DCEBFA]">

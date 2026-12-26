@@ -55,7 +55,7 @@ export default function TestimonialsPageHero() {
                         src="/images/test-students.png"
                         alt="Students studying together in a classroom"
                         fill
-                        priority
+                        preload
                         sizes="(max-width: 1024px) 100vw, 60vw"
                         className="object-cover object-center"
                     />
@@ -65,7 +65,7 @@ export default function TestimonialsPageHero() {
                 <div className="absolute inset-y-0 right-0 z-1 hidden w-[62%] bg-[#CDE3FC] lg:block [clip-path:polygon(33%_0,36%_0,4%_100%,0_100%)]" />
 
                 {/* Left content */}
-                <div className="relative z-10 flex flex-col justify-center bg-background px-6 py-16 sm:px-10 lg:min-h-170 lg:w-[62%] lg:px-12 lg:py-20 lg:[clip-path:polygon(0_0,100%_0,85%_100%,0_100%)] xl:px-16">
+                <div className="relative z-10 flex flex-col justify-center bg-background px-6 py-15 sm:px-10 lg:min-h-170 lg:w-[62%] lg:px-12 lg:py-20 lg:[clip-path:polygon(0_0,100%_0,85%_100%,0_100%)] xl:px-16">
 
                     <motion.div
                         initial="hidden"
@@ -76,21 +76,21 @@ export default function TestimonialsPageHero() {
                         {/* Section label */}
                         <motion.p
                             variants={reveal}
-                            className="text-sm font-bold uppercase tracking-[0.18em] text-brand-navy"
+                            className="text-sm font-bold uppercase tracking-[0.18em] text-primary-text"
                         >
                             Student Testimonials
-                            <span className="ml-5 inline-block h-px w-16 bg-brand-navy/50 align-middle" />
+                            <span className="ml-5 inline-block h-px w-16 bg-primary/50 align-middle" />
                         </motion.p>
 
                         {/* Heading */}
                         <motion.h1
                             variants={reveal}
-                            className="mt-8 font-heading text-4xl font-semibold leading-[1.08] text-brand-navy sm:text-5xl lg:text-[68px]"
+                            className="mt-5 sm:mt-8 font-heading text-4xl font-semibold leading-[1.08] text-primary-text sm:text-5xl lg:text-[68px]"
                         >
                             Hear It From
                             <span className="block">
                                 Our{" "}
-                                <span className="italic text-[#245D89]">
+                                <span className="italic text-secondary-text">
                                     Students.
                                 </span>
                             </span>
@@ -99,7 +99,7 @@ export default function TestimonialsPageHero() {
                         {/* Description */}
                         <motion.p
                             variants={reveal}
-                            className="mt-7 max-w-162.5 text-base leading-8 text-brand-navy sm:text-lg"
+                            className="mt-4 sm:mt-7 max-w-162.5 text-base leading-7 sm:leading-8 text-muted-foreground sm:text-lg"
                         >
                             Real experiences, genuine feedback and inspiring
                             journeys from our students who have learned,
@@ -115,18 +115,18 @@ export default function TestimonialsPageHero() {
                                 <div
                                     key={label}
                                     className={`flex flex-col items-center gap-3 px-2 text-center ${index > 0
-                                            ? "border-l border-[#BFD5EB]"
-                                            : ""
+                                        ? "border-l border-light-text/80"
+                                        : ""
                                         }`}
                                 >
-                                    <div className="flex h-17 w-17 items-center justify-center rounded-2xl border border-[#DCE9F8] bg-[#EAF3FD] text-brand-navy">
+                                    <div className="flex h-15 w-15 sm:h-17 sm:w-17 items-center justify-center rounded-2xl border border-border bg-light-text/25 text-primary-text">
                                         <Icon
-                                            className="h-9 w-9"
+                                            className="h-7 w-7 sm:h-9 sm:w-9"
                                             strokeWidth={1.6}
                                         />
                                     </div>
 
-                                    <p className="text-sm font-semibold leading-5 text-brand-navy sm:text-base">
+                                    <p className="text-sm font-semibold leading-5 text-primary-text sm:text-base">
                                         {label}
                                         <span className="block">
                                             {sublabel}
